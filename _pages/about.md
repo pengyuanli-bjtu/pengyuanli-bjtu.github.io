@@ -349,7 +349,7 @@ Zisen Kong, Zhiqiang Fu, Dongxia Chang*, Yiming Wang, **Pengyuan Li**, Yao Zhao
 - *2025.11* First-class Academic Scholarship of Beijing Jiaotong University.
 - *2025.11* Special Scholarship of Beijing Jiaotong University - Jiaokong Technology Scholarship.
 - *2023.11* First-class Academic Scholarship of Beijing Jiaotong University. 
-- *2023.06* Outstanding Graduate Student of the School of Computer Science, Beijing Jiaotong University.
+- *2023.06* Outstanding Graduate Student, Hebei Province.
 - *2022.10* National Bronze Award of the 2022 China University Computer Competition - Team Programming Ladder Competition.
 - *2022.10* National Bronze Award of China Computer Design Contest 2022.
 
