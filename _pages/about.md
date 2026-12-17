@@ -17,15 +17,16 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-I am a Ph.D. student at the College of Computer and Information Technology, <a href='https://www.bjtu.edu.cn/'>Beijing Jiaotong University (BJTU)</a>. I am supervised by Prof. <a href='https://faculty.bjtu.edu.cn/8516/'>Dongxia Chang</a> in the Center for Digital Media Information Processing Lab (Mepro). I have published several papers in SCI/CCF conferences and journals, including ACM MM, TKDE, TMM, TCSVT, and PR. (Resume: <a href='images/english.pdf'>EN</a>/<a href="images/chinese.pdf">中文</a>)
+I am a Ph.D. student at the College of Computer and Information Technology, <a href='https://www.bjtu.edu.cn/'>Beijing Jiaotong University (BJTU)</a>. I am supervised by Prof. <a href='https://faculty.bjtu.edu.cn/8516/'>Dongxia Chang</a> in the Center for Digital Media Information Processing Lab (Mepro). I have published several papers in SCI/CCF conferences and journals, including ICLR, ACM MM, TKDE, TMM, TCSVT, and PR. (Resume: <a href='images/english.pdf'>EN</a>/<a href="images/chinese.pdf">中文</a>)
 
-My research interests include multi-view/multi-modal representation learning, deep clustering, self-supervised learning, and contrastive learning. In particular, I focus on:
+My research interests include multi-view/multi-modal representation learning, deep clustering, self-supervised learning, and continual learning. In particular, I focus on:
 - 🔍 **Contrastive Multi-view Clustering**
 - 🧠 **Incremental Multi-view/Multi-Modal Representation Learning**
 - 🌐 **Self-supervised Multi-view/Multi-Modal Representation Learning**
 
 
 # 🔥 News
+- *2026.12*: &nbsp;🎉🎉 One paper has been accepted by ICLR 2027.
 - *2026.10*: &nbsp;🎉🎉 One paper has been accepted by IEEE Transactions on Multimedia. Congratulations, Brother Bo❗️
 - *2026.07*: &nbsp;🎉🎉 One paper has been accepted by Neural Networks. Congratulations, Brother Bo❗️
 - *2026.06*: &nbsp;🎉🎉 One paper has been accepted by IEEE Transactions on CSVT. Congratulations, Brother Kaixuan❗️
@@ -50,6 +51,23 @@ My research interests include multi-view/multi-modal representation learning, de
 
 
 ## 🎓 First-author Publications
+
+<div class='paper-box' style="margin-top: -15px;"><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/DSMVC.png' alt="sym" style="height: 240px; width: 100%; max-width: 395px;"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[DSMVC: Disentangled Streaming Multi-View Clustering via Purification and Calibration](#)
+
+![ICLR](https://img.shields.io/badge/ICLR%202027-E6F7FF?style=flat&color=0091FF)
+![CCF A](https://img.shields.io/badge/CCF%20A-FFECEC?style=flat&color=FF3333)
+
+**Pengyuan Li**, Jiahui Zhang, Dongxia Chang*, Yiming Wang, Bo Zhong, Zisen Kong 
+
+[**Paper**](#) | [**Code**](#) 
+<strong><span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span></strong>
+- We propose a novel Disentangled Streaming Multi-View Clustering that leverages spectral curvature analysis to decouple incoming views into dominant structures and private residuals, enabling reliable knowledge accumulation without revisiting historical raw data.
+</div>
+</div>
+
 
 <div class='paper-box' style="margin-top: -15px;"><div class='paper-box-image'><div><div class="badge">TCSVT 2026</div><img src='images/HAMVC.png' alt="sym" style="height: 240px; width: 100%; max-width: 395px;"></div></div>
 <div class='paper-box-text' markdown="1">
