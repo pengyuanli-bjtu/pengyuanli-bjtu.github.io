@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic CV · Configurable Template</title>
+<style>
+:root, [data-theme="blue"]{
+  --ink:#111827;--ink-2:#28323e;--ink-3:#475569;--ink-4:#64748b;
+  --hair:#cbd5e1;--hair-2:#e2e8f0;
+  --accent:#164b7d;--accent-deep:#0f3459;--badge-bg:#ebf3fa;--badge-bd:#cfe0f0;
+  --paper:#ffffff;--bg:#e9edf2;
+}
+/* 24 Academic Color Themes */
+[data-theme="blue"]{ --accent:#164b7d; --accent-deep:#0f3459; --badge-bg:#ebf3fa; --badge-bd:#cfe0f0; }
+[data-theme="cobalt"]{ --accent:#1d4ed8; --accent-deep:#1e3a8a; --badge-bg:#eef2ff; --badge-bd:#c7d2fe; }
+[data-theme="steel"]{ --accent:#335c81; --accent-deep:#213d57; --badge-bg:#edf2f7; --badge-bd:#cbd5e1; }
+[data-theme="indigo"]{ --accent:#3730a3; --accent-deep:#272275; --badge-bg:#eef2ff; --badge-bd:#c7d2fe; }
+[data-theme="cyan"]{ --accent:#0e657c; --accent-deep:#094555; --badge-bg:#e8f4f7; --badge-bd:#bfdCE3; }
+[data-theme="sky"]{ --accent:#0284c7; --accent-deep:#0369a1; --badge-bg:#e0f2fe; --badge-bd:#bae6fd; }
+
+[data-theme="teal"]{ --accent:#1e5f58; --accent-deep:#13423d; --badge-bg:#e8f3f1; --badge-bd:#c2dcd8; }
+[data-theme="forest"]{ --accent:#21543d; --accent-deep:#153828; --badge-bg:#eaf2ee; --badge-bd:#c3d9cf; }
+[data-theme="sage"]{ --accent:#46695d; --accent-deep:#2f483f; --badge-bg:#eef3f1; --badge-bd:#cad8d2; }
+[data-theme="olive"]{ --accent:#556031; --accent-deep:#3b4321; --badge-bg:#f2f4ec; --badge-bd:#d5dbc5; }
+[data-theme="mint"]{ --accent:#0d9488; --accent-deep:#0f766e; --badge-bg:#ccfbf1; --badge-bd:#99f6e4; }
+[data-theme="emerald"]{ --accent:#059669; --accent-deep:#047857; --badge-bg:#d1fae5; --badge-bd:#a7f3d0; }
+
+[data-theme="crimson"]{ --accent:#7c2d36; --accent-deep:#581c23; --badge-bg:#f7ecee; --badge-bd:#e5c9ce; }
+[data-theme="burgundy"]{ --accent:#5f2338; --accent-deep:#421626; --badge-bg:#f5ecef; --badge-bd:#e0c6d0; }
+[data-theme="terracotta"]{ --accent:#9a4431; --accent-deep:#6e2f21; --badge-bg:#f8efec; --badge-bd:#e6ccc4; }
+[data-theme="amber"]{ --accent:#8f5818; --accent-deep:#663e0f; --badge-bg:#f9f3ea; --badge-bd:#e6d5b8; }
+[data-theme="espresso"]{ --accent:#5c4033; --accent-deep:#3e2b22; --badge-bg:#f4efec; --badge-bd:#dbcac2; }
+[data-theme="coral"]{ --accent:#ea580c; --accent-deep:#c2410c; --badge-bg:#ffedd5; --badge-bd:#fed7aa; }
+
+[data-theme="rose"]{ --accent:#e11d48; --accent-deep:#be123c; --badge-bg:#ffe4e6; --badge-bd:#fecdd3; }
+[data-theme="violet"]{ --accent:#7c3aed; --accent-deep:#6d28d9; --badge-bg:#ede9fe; --badge-bd:#ddd6fe; }
+[data-theme="plum"]{ --accent:#5b3566; --accent-deep:#3f2347; --badge-bg:#f4eff6; --badge-bd:#d9c8de; }
+[data-theme="graphite"]{ --accent:#334155; --accent-deep:#1e293b; --badge-bg:#f1f5f9; --badge-bd:#cbd5e1; }
+[data-theme="slate"]{ --accent:#2c3540; --accent-deep:#1a2028; --badge-bg:#eff2f5; --badge-bd:#d3dae2; }
+[data-theme="ink"]{ --accent:#18181b; --accent-deep:#09090b; --badge-bg:#f4f4f5; --badge-bd:#d4d4d8; }
+
+.theme-picker{position:relative;display:inline-flex;}
+.theme-trigger{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:9px;border:1px solid var(--hair);
+  background:var(--paper);color:var(--ink-2);transition:all .15s ease;
+}
+.theme-trigger:hover,.theme-trigger[aria-expanded="true"]{border-color:var(--accent);color:var(--accent);}
+.theme-dot{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);}
+.theme-pop{
+  position:absolute;top:calc(100% + 6px);left:0;z-index:50;
+  background:var(--paper);border:1px solid var(--hair);border-radius:12px;
+  padding:11px;box-shadow:0 8px 24px rgba(17,24,39,.12);display:none;
+}
+.theme-pop.open{display:block;}
+.theme-swatches{display:grid;grid-template-columns:repeat(6, 20px);gap:8px;}
+.swatch{
+  appearance:none;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,.08);cursor:pointer;padding:0;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.swatch:hover{transform:scale(1.15);}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--accent);}
+
+.swatch[data-t="blue"]{background:#164b7d;}.swatch[data-t="cobalt"]{background:#1d4ed8;}.swatch[data-t="steel"]{background:#335c81;}
+.swatch[data-t="indigo"]{background:#3730a3;}.swatch[data-t="cyan"]{background:#0e657c;}.swatch[data-t="sky"]{background:#0284c7;}
+.swatch[data-t="teal"]{background:#1e5f58;}.swatch[data-t="forest"]{background:#21543d;}.swatch[data-t="sage"]{background:#46695d;}
+.swatch[data-t="olive"]{background:#556031;}.swatch[data-t="mint"]{background:#0d9488;}.swatch[data-t="emerald"]{background:#059669;}
+.swatch[data-t="crimson"]{background:#7c2d36;}.swatch[data-t="burgundy"]{background:#5f2338;}.swatch[data-t="terracotta"]{background:#9a4431;}
+.swatch[data-t="amber"]{background:#8f5818;}.swatch[data-t="espresso"]{background:#5c4033;}.swatch[data-t="coral"]{background:#ea580c;}
+.swatch[data-t="rose"]{background:#e11d48;}.swatch[data-t="violet"]{background:#7c3aed;}.swatch[data-t="plum"]{background:#5b3566;}
+.swatch[data-t="graphite"]{background:#334155;}.swatch[data-t="slate"]{background:#2c3540;}.swatch[data-t="ink"]{background:#18181b;}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:14.5px;line-height:1.62;color:var(--ink-2);
+  background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+}
+.serif{font-family:Georgia,"Times New Roman","Palatino Linotype",serif;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{color:var(--accent-deep);text-decoration:underline;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+
+.ico{width:13.5px;height:13.5px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;color:var(--accent);vertical-align:-2px;}
+.sec-ico{width:16px;height:16px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:1px 6.5px;font-size:11px;font-weight:600;line-height:1.4;
+  color:var(--accent);background:var(--badge-bg);border:1px solid var(--badge-bd);
+  border-radius:4px;text-decoration:none !important;white-space:nowrap;
+}
+
+.bar{
+  width:min(920px,100%);margin:0 auto;padding:18px 4px 0;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.bar-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.bar-hint{font-size:12px;color:var(--ink-3);width:100%;}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:3px;}
+.seg button{
+  appearance:none;border:0;background:none;color:var(--ink-3);cursor:pointer;
+  font:inherit;font-size:12.5px;padding:5px 10px;border-radius:7px;transition:all .15s ease;
+}
+.seg button:hover{color:var(--accent);}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;}
+
+/* Spacing fine-tune: matches .seg visual style */
+.seg-gap{align-items:center;}
+.seg-gap .lbl{
+  font-size:12px;color:var(--ink-3);padding:0 4px 0 8px;
+  user-select:none;white-space:nowrap;
+}
+.seg-gap button{
+  min-width:26px;padding:5px 8px;font-weight:500;
+}
+.seg-gap input{
+  width:34px;border:0;background:transparent;outline:none;padding:5px 0;
+  text-align:center;font:inherit;font-size:12.5px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+}
+.seg-gap input::-webkit-outer-spin-button,
+.seg-gap input::-webkit-inner-spin-button{
+  -webkit-appearance:none;margin:0;
+}
+.seg-gap input:focus{color:var(--accent);font-weight:600;}
+
+.btn-outline{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:9px;border:1px solid var(--hair);
+  background:var(--paper);color:var(--ink-2);transition:all .15s ease;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-outline .ico{color:currentColor;}
+.btn-media.loaded{border-color:var(--accent);color:var(--accent);}
+.btn-media .clear-x{margin-left:3px;font-size:13px;line-height:1;color:var(--ink-4);cursor:pointer;padding:0 2px;}
+.btn-media .clear-x:hover{color:#dc2626;}
+.print{
+  appearance:none;cursor:pointer;font:inherit;font-size:12.5px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:9px;border:1px solid var(--accent);
+  background:var(--accent);color:#fff;transition:all .15s ease;
+}
+.print .ico{color:#fff;}
+.print:hover{background:var(--accent-deep);border-color:var(--accent-deep);}
+
+.sheet{
+  width:min(920px,100%);margin:12px auto 60px;background:var(--paper);
+  border-radius:12px;padding:46px 50px;
+  box-shadow:0 2px 6px rgba(17,24,39,.05),0 16px 40px rgba(17,24,39,.08);
+}
+
+.masthead{text-align:center;margin-bottom:8px;}
+.masthead.has-media{display:grid;grid-template-columns:136px 1fr 136px;align-items:center;gap:16px;}
+.mast-center{min-width:0;text-align:center;}
+.mast-side{display:flex;align-items:center;justify-content:center;}
+.mast-left{justify-content:flex-start;}
+.mast-right{justify-content:flex-end;}
+.mast-logo{max-width:136px;max-height:58px;width:auto;height:auto;object-fit:contain;display:block;}
+.mast-photo{width:72px;height:96px;object-fit:cover;object-position:top center;border-radius:4px;border:1px solid var(--hair-2);display:block;}
+
+.name{margin:0;font-size:30px;font-weight:700;letter-spacing:.03em;color:var(--ink);}
+.contact{margin:12px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 0;font-size:13px;color:var(--ink-2);}
+.contact .c{display:inline-flex;align-items:center;gap:5px;padding:0 12px;white-space:nowrap;}
+.contact .c + .c{border-left:1px solid var(--hair);}
+.research-line{margin:9px 0 0;font-size:12.8px;font-weight:400;letter-spacing:.01em;color:var(--ink-3);text-align:center;}
+
+.sec{margin-top:26px;}
+.sec-h{display:flex;align-items:center;gap:8px;margin:0 0 12px;}
+.sec-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:.04em;color:var(--accent);}
+.sec-h .line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair),var(--hair-2),transparent);}
+
+.exp{border-left:2.5px solid var(--badge-bd);padding:0 0 0 15px;margin-bottom:15px;}
+.exp:last-of-type{margin-bottom:0;}
+.exp-h{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;}
+.exp-t{margin:0;font-size:14.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.exp-m{font-size:12.5px;color:var(--ink-3);white-space:nowrap;}
+.exp-b{margin:5px 0 0;font-size:13.6px;color:var(--ink-2);}
+.exp-b p{margin:0 0 4px;text-align:justify;}
+.exp-b p:last-child{margin-bottom:0;}
+.exp-b .lbl{color:var(--ink);font-weight:600;}
+
+.edu-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.2px;color:var(--ink-2);}
+.edu-item{display:grid;grid-template-columns:46px 1fr 112px;grid-template-rows:auto auto;gap:1px 12px;align-items:baseline;}
+.edu-item .deg{grid-row:1;grid-column:1;font-weight:400;color:var(--ink-2);}
+.edu-item .main-info{grid-row:1;grid-column:2;color:var(--ink-2);}
+.edu-item .time{grid-row:1;grid-column:3;text-align:right;color:var(--ink-3);font-size:12.5px;white-space:nowrap;}
+.edu-item .sub-info{grid-row:2;grid-column:2 / 4;color:var(--ink-3);font-size:12.5px;}
+
+.pubs{margin:0;padding:0;list-style:none;counter-reset:pub;}
+.pubs li{position:relative;padding-left:25px;margin-bottom:11px;font-size:13.2px;line-height:1.55;text-align:justify;}
+.pubs li:last-child{margin-bottom:0;}
+.pubs li::before{counter-increment:pub;content:"["counter(pub)"]";position:absolute;left:0;top:.03em;font-size:11.8px;color:var(--accent);font-weight:700;}
+.p-auth{color:var(--ink-3);}
+.p-auth .me{color:var(--ink);font-weight:700;}
+.p-title{color:var(--ink);font-weight:600;}
+.p-venue{font-style:italic;color:var(--ink-2);}
+.p-meta-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-size:11.8px;color:var(--ink-3);margin-top:2px;letter-spacing:.02em;}
+.p-dl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:11.6px;letter-spacing:.04em;}
+.p-dl a{display:inline-flex;align-items:center;gap:3.5px;color:var(--ink-3);font-weight:500;text-decoration:none;border-bottom:1px dotted transparent;transition:color .15s ease, border-color .15s ease;}
+.p-dl a:hover{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none;}
+.p-dl .dl-ico{width:12px;height:12px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;opacity:.85;}
+.p-dl .sep{width:1px;height:10px;background:var(--hair);display:inline-block;margin:0;}
+.p-badges{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4.5px;}
+
+/* Honors & Awards + Interactive Highlight */
+.awd{margin:0;padding:0;list-style:none;font-size:13.2px;}
+.awd li{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px 16px;padding:3.5px 0;color:var(--ink-2);}
+.awd .y{color:var(--ink-3);font-size:12.4px;white-space:nowrap;}
+.awd-item-left{display:inline-flex;align-items:center;gap:6px;flex:1;min-width:0;}
+.awd-toggle{
+  appearance:none;border:0;background:transparent;padding:0;margin:0;
+  width:16px;height:16px;flex:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--hair);transition:color .15s ease, transform .12s ease;
+}
+.awd-toggle:hover{color:var(--accent);transform:scale(1.15);}
+.awd-toggle svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.awd li.is-featured .awd-toggle{color:var(--accent);}
+.awd li.is-featured .awd-toggle svg{fill:var(--accent);stroke:var(--accent);}
+.awd-text{transition:all .15s ease;}
+.awd li.is-featured .awd-text{
+  color:var(--ink);font-weight:600;
+  border-bottom:1px dashed var(--accent);
+  padding-bottom:0.5px;
+}
+.awd-star{
+  display:none;width:12px;height:12px;margin-left:5px;flex:none;
+  color:var(--accent);fill:var(--accent);vertical-align:-1.5px;
+}
+.awd li.is-featured .awd-star{display:inline-block;}
+
+@media screen{
+  body.compact .sheet{padding:34px 38px;}
+  body.compact .name{font-size:26px;}
+  body.compact .contact{margin-top:9px;}
+  body.compact .research-line{margin-top:6px;}
+  body.compact .sec{margin-top:18px;}
+  body.compact .sec-h{margin-bottom:8px;}
+  body.compact .exp{margin-bottom:10px;padding-left:13px;}
+  body.compact .exp-b{margin-top:3px;font-size:13px;}
+  body.compact .edu-list{gap:6px;font-size:12.8px;}
+  body.compact .pubs li{margin-bottom:7px;}
+  body.compact .awd li{padding:2px 0;font-size:12.8px;}
+}
+
+footer{width:min(920px,100%);margin:0 auto 40px;text-align:center;font-size:12px;color:var(--ink-4);letter-spacing:.06em;}
+
+@media screen and (max-width:700px){
+  .bar{padding:14px 12px 0;}
+  .sheet{padding:24px 18px;border-radius:0;margin-top:10px;}
+  .masthead.has-media{display:flex;flex-direction:column;gap:10px;}
+  .mast-left,.mast-right{justify-content:center;}
+  .mast-photo{width:64px;height:85px;}
+  .name{font-size:24px;}
+  .contact .c{padding:0 8px;}
+  .contact .c:nth-child(n+2){border-left:0;}
+  .edu-item{grid-template-columns:1fr;gap:1px;}
+  .edu-item .time,.edu-item .sub-info{grid-column:1;text-align:left;}
+  .exp-h{flex-direction:column;align-items:flex-start;gap:3px;}
+}
+
+/* ===== Measuring Print Height (synced up) ===== */
+body.measuring-print{
+  --fs-name:19pt;--fs-sec:12.0pt;--fs-body:10.0pt;--fs-meta:8.6pt;
+  --sp-sec:8.5pt;--sp-item:4.4pt;
+  font-size:var(--fs-body) !important;line-height:1.42 !important;
+}
+body.measuring-print .sheet{width:182mm !important;padding:0 !important;margin:0 !important;box-shadow:none !important;border-radius:0 !important;min-height:0 !important;}
+body.measuring-print .badge{padding:0.4pt 4.2pt !important;font-size:6.6pt !important;line-height:1.3 !important;}
+body.measuring-print .masthead{margin-bottom:2pt !important;}
+body.measuring-print .name{font-size:var(--fs-name) !important;letter-spacing:.04em !important;}
+body.measuring-print .contact{margin-top:4pt !important;gap:2pt 0 !important;font-size:var(--fs-meta) !important;}
+body.measuring-print .contact .c{padding:0 8pt !important;gap:3.5pt !important;}
+body.measuring-print .contact .ico{width:8.5pt !important;height:8.5pt !important;}
+body.measuring-print .research-line{margin-top:3.5pt !important;font-size:var(--fs-meta) !important;}
+body.measuring-print .sec{margin-top:var(--sp-sec) !important;}
+body.measuring-print .sec-h{margin:0 0 4pt !important;gap:5.5pt !important;}
+body.measuring-print .sec-ico{width:10pt !important;height:10pt !important;}
+body.measuring-print .sec-h h2{font-size:var(--fs-sec) !important;letter-spacing:.05em !important;}
+body.measuring-print .exp{padding-left:8.5pt !important;margin-bottom:var(--sp-item) !important;}
+body.measuring-print .exp-t{font-size:var(--fs-body) !important;gap:5pt !important;}
+body.measuring-print .exp-m{font-size:var(--fs-meta) !important;}
+body.measuring-print .exp-b{font-size:var(--fs-body) !important;margin-top:1.5pt !important;}
+body.measuring-print .exp-b p{margin-bottom:1.5pt !important;}
+body.measuring-print .edu-list{gap:4pt !important;font-size:var(--fs-body) !important;}
+body.measuring-print .edu-item{grid-template-columns:32pt 1fr 78pt !important;gap:0.5pt 8pt !important;}
+body.measuring-print .edu-item .time,body.measuring-print .edu-item .sub-info{font-size:var(--fs-meta) !important;}
+body.measuring-print .pubs li{font-size:var(--fs-body) !important;margin-bottom:var(--sp-item) !important;padding-left:15pt !important;line-height:1.36 !important;}
+body.measuring-print .pubs li::before{font-size:var(--fs-meta) !important;}
+body.measuring-print .p-meta-row{font-size:var(--fs-meta) !important;margin-top:1pt !important;}
+body.measuring-print .p-dl{gap:4pt !important;font-size:var(--fs-meta) !important;}
+body.measuring-print .p-dl .dl-ico{width:8pt !important;height:8pt !important;}
+body.measuring-print .awd{font-size:var(--fs-body) !important;}
+body.measuring-print .awd li{padding:1.8pt 0 !important;}
+body.measuring-print .awd .y{font-size:var(--fs-meta) !important;}
+body.measuring-print .awd-toggle{display:none !important;}
+body.measuring-print .awd-item-left{gap:0 !important;}
+
+@page{size:A4;margin:12mm 14mm;}
+@media print{
+  :root{--fs-name:19.5pt;--fs-sec:11.2pt;--fs-body:9.5pt;--fs-meta:8.3pt;--sp-sec:10pt;--sp-item:5.5pt;}
+  body.compact{--fs-name:19pt;--fs-sec:12.0pt;--fs-body:10.0pt;--fs-meta:8.6pt;--sp-sec:8.5pt;--sp-item:4.4pt;}
+  html,body{background:#fff !important;margin:0;padding:0;width:100%;}
+  body{color:var(--ink-2);line-height:1.4;font-size:var(--fs-body);-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  .bar,footer{display:none !important;}
+  .sheet{
+    width:100%;margin:0 !important;padding:0 !important;
+    border-radius:0;box-shadow:none;background:#fff;display:block !important;
+  }
+  body.compact .sheet{
+    min-height:0 !important;
+    zoom:var(--print-zoom, 1);
+  }
+  a{color:var(--accent);text-decoration:none;}
+  .badge{padding:0.4pt 4.2pt;font-size:6.6pt;line-height:1.3;border-radius:2.2pt;background:var(--badge-bg) !important;border:0.5pt solid var(--badge-bd) !important;color:var(--accent) !important;}
+  .masthead{margin-bottom:2pt;}
+  .masthead.has-media{grid-template-columns:108pt 1fr 108pt;gap:10pt;}
+  .mast-logo{max-width:108pt;max-height:44pt;}
+  .mast-photo{width:52pt;height:70pt;border-radius:2.5pt;border:0.5pt solid var(--hair-2);}
+  body.compact .masthead.has-media{grid-template-columns:98pt 1fr 98pt;}
+  body.compact .mast-logo{max-width:98pt;max-height:38pt;}
+  body.compact .mast-photo{width:46pt;height:62pt;}
+  .name{font-size:var(--fs-name);letter-spacing:.04em;color:var(--ink);}
+  .contact{margin-top:4pt;gap:2pt 0;font-size:var(--fs-meta);}
+  .contact .c{padding:0 8pt;gap:3.5pt;color:var(--ink-2);}
+  .contact .ico{width:8.5pt;height:8.5pt;stroke-width:1.8;color:var(--accent);}
+  .research-line{margin-top:3.5pt;font-size:var(--fs-meta);color:var(--ink-3);}
+  .sec{margin-top:var(--sp-sec);}
+  .sec-h{margin:0 0 4pt;gap:5.5pt;}
+  .sec-ico{width:10pt;height:10pt;stroke:var(--accent);}
+  .sec-h h2{font-size:var(--fs-sec);color:var(--accent);letter-spacing:.05em;}
+  .sec-h .line{background:var(--hair);}
+  .exp{border-left:1.5pt solid var(--badge-bd);padding-left:8.5pt;margin-bottom:var(--sp-item);break-inside:avoid;}
+  .exp-t{font-size:var(--fs-body);color:var(--ink);gap:5pt;}
+  .exp-m{font-size:var(--fs-meta);color:var(--ink-3);}
+  .exp-b{font-size:var(--fs-body);margin-top:1.5pt;}
+  .exp-b p{margin-bottom:1.5pt;text-align:justify;}
+  .exp-b .lbl{color:var(--ink);font-weight:600;}
+  .edu-list{gap:4pt;font-size:var(--fs-body);}
+  .edu-item{grid-template-columns:32pt 1fr 78pt;gap:0.5pt 8pt;}
+  .edu-item .time,.edu-item .sub-info{font-size:var(--fs-meta);}
+  .pubs li{font-size:var(--fs-body);margin-bottom:var(--sp-item);padding-left:15pt;line-height:1.36;text-align:justify;break-inside:avoid;}
+  .pubs li::before{font-size:var(--fs-meta);color:var(--accent);}
+  .p-meta-row{font-size:var(--fs-meta);margin-top:1pt;}
+  .p-dl{gap:4pt;font-size:var(--fs-meta);}
+  .p-dl a{color:var(--ink-3);gap:2.5pt;}
+  .p-dl .dl-ico{width:8pt;height:8pt;stroke-width:1.7;}
+  .p-dl .sep{width:0.6pt;height:7pt;margin:0;background:var(--hair);}
+  .p-badges{gap:3pt;}
+  .awd{font-size:var(--fs-body);}
+  .awd li{padding:1.8pt 0;border-bottom:none;color:var(--ink-2);}
+  .awd .y{font-size:var(--fs-meta);color:var(--ink-3);}
+  .awd-toggle{display:none !important;}
+  .awd-item-left{gap:0;}
+  .awd li.is-featured .awd-text{
+    border-bottom:0.6pt dashed var(--accent);
+    padding-bottom:0.3pt;
+  }
+  .awd-star{width:8pt;height:8pt;margin-left:3pt;vertical-align:-0.8pt;}
+  h2,.sec-h{break-after:avoid;}
+  .exp,.edu-item,.pubs li,.awd li{break-inside:avoid;}
+}
+</style>
+</head>
+<body data-theme="blue">
+
+<div class="bar">
+  <div class="bar-group">
+    <div class="theme-picker">
+      <button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-haspopup="true">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span>Theme</span>
+        <svg class="ico" viewBox="0 0 24 24" style="width:12px;height:12px;color:var(--ink-4);" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="theme-pop" id="themePop" role="dialog" aria-label="Choose Color Theme">
+        <div class="theme-swatches" role="group" aria-label="24 Color Themes">
+          <button class="swatch" type="button" data-t="blue" title="Navy Blue" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-t="cobalt" title="Cobalt Blue" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="steel" title="Steel Blue" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="indigo" title="Indigo" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="cyan" title="Deep Cyan" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="sky" title="Sky Blue (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="teal" title="Teal" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="forest" title="Forest Green" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="sage" title="Sage Green" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="olive" title="Olive Green" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="mint" title="Mint (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="emerald" title="Emerald (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="crimson" title="Crimson" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="burgundy" title="Burgundy" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="terracotta" title="Terracotta" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="amber" title="Amber" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="espresso" title="Espresso" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="coral" title="Coral (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="rose" title="Rose (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="violet" title="Violet (Bright)" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="plum" title="Plum" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="graphite" title="Graphite" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="slate" title="Slate" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-t="ink" title="Ink Black" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="configFile" accept=".txt" hidden>
+    <button class="btn-outline" id="loadConfigBtn" type="button" title="Import local Config_en.txt">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+      <span>Config.txt</span>
+    </button>
+
+    <input type="file" id="logoFile" accept="image/*" hidden>
+    <button class="btn-outline btn-media" id="loadLogoBtn" type="button" title="Upload school logo (optional)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Logo</span>
+      <span class="clear-x" id="clearLogoBtn" title="Remove logo" hidden>×</span>
+    </button>
+
+    <input type="file" id="photoFile" accept="image/*" hidden>
+    <button class="btn-outline btn-media" id="loadPhotoBtn" type="button" title="Upload profile photo (optional)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Photo</span>
+      <span class="clear-x" id="clearPhotoBtn" title="Remove photo" hidden>×</span>
+    </button>
+  </div>
+
+  <div class="bar-group">
+    <div class="seg" role="group" aria-label="Layout Density">
+      <button type="button" id="dStd" aria-pressed="true">Standard</button>
+      <button type="button" id="dCpt" aria-pressed="false">One Page</button>
+    </div>
+
+    <div class="seg seg-gap" role="group" aria-label="Spacing Adjustment" title="1px step, supports direct numeric input">
+      <span class="lbl">Space</span>
+      <button type="button" id="gapDec" title="Decrease 1px">−</button>
+      <input type="number" id="gapVal" value="0" min="-20" max="40" step="1" aria-label="Spacing offset (px)">
+      <button type="button" id="gapInc" title="Increase 1px">+</button>
+    </div>
+
+    <button class="print" id="printBtn" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v4H7z"/></svg>
+      <span>Export PDF</span>
+    </button>
+  </div>
+  <span class="bar-hint" id="statusHint">Showing placeholder sample data · Click the star beside any award to highlight it (button auto-hides when printing) · Enable "Background graphics" in print settings.</span>
+</div>
+
+<main class="sheet" id="cvRoot"></main>
+
+<footer>Last updated: 2026</footer>
+
+<script>
+// Fictional placeholder data (personal info stays strictly in Config_en.txt)
+const DEFAULT_CONFIG = `- Basic Info
+\t- Name: Siyuan Chen
+\t- Highlight: Siyuan Chen
+\t- Phone: +1 (555) 012-3456
+\t- Email: siyuan.chen@example.edu
+\t- Homepage: https://example.edu/~siyuanchen
+\t- GitHub: https://github.com/example-user
+\t- Google Scholar: https://scholar.google.com/
+\t- Research Interests: Multimodal Foundation Models · Visual Representation Learning · Efficient Inference · Embodied AI
+
+- Research Experience
+\t- National Science Foundation (Young Scientists Program)
+\t\t- Participant
+\t\t- 2023 – 2026
+\t\t- Background & Objective: To address cross-modal alignment drift in open-world scenarios, this work aims to construct a unified lightweight feature interaction network that improves representation generalization under low-resource conditions.
+\t\t- Outcomes: Proposed a dynamic gated attention mechanism with hard-negative reweighting, achieving consistent gains across multiple public benchmarks. Published in CVPR'25 [1].
+\t- Provincial Key R&D Sub-project
+\t\t- Core Member
+\t\t- 2024 – Present
+\t\t- Background & Objective: Focusing on high-resolution remote sensing and multi-source sensor streams, this project develops interpretable anomaly detection algorithms for real-time edge inference.
+\t\t- Outcomes: Designed a two-stage self-supervised pretraining framework that reduces reliance on manual annotations and validated on-device deployment. Published in TPAMI'26 [2].
+
+- Internship Experience
+\t- Example Tech Research Lab
+\t\t- Intern
+\t\t- 2025.06 – 2025.09
+\t\t- Responsibilities: Contributed to lightweight multimodal representation learning and inference acceleration, focusing on cross-modal alignment modules and distributed training.
+\t\t- Outcomes: Reduced end-to-end inference latency by ~28%, with code merged into the core production pipeline.
+
+- Education
+\t- Ph.D. | Example University | 2023.09 – Present | Department of Computer Science | Artificial Intelligence | Mingyuan Zhang | https://example.edu/
+\t- M.S. | Example University | 2021.09 – 2023.06 | Department of Computer Science | Computer Engineering | Mingyuan Zhang | https://example.edu/
+\t- B.S. | Sample Institute of Technology | 2017.09 – 2021.06 | School of Information Engineering | Software Engineering | Wenbo Li | https://example.edu/
+
+- Selected Publications
+\t- Siyuan Chen, Mingyuan Zhang*, Yifan Liu, Hao Wang.
+\t\t- Title: Dynamic Gated Attention for Cross-Modal Representation Alignment.
+\t\t- Venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025.
+\t\t- Rank: CCF-A
+\t\t- PDF: #
+\t\t- CODE: #
+\t- Siyuan Chen, Lin Zhao†, Mingyuan Zhang*, Wei Li.
+\t\t- Title: Self-Supervised Pretraining with Adaptive Feature Balancing.
+\t\t- Venue: IEEE Transactions on Pattern Analysis and Machine Intelligence, 2026.
+\t\t- Rank: Q1 TOP | CCF-A | IF 20.8
+\t\t- PDF: #
+\t\t- CODE: #
+\t- Wei Li†, Siyuan Chen†, Mingyuan Zhang*.
+\t\t- Title: Efficient Token Pruning for Vision-Language Models.
+\t\t- Venue: Advances in Neural Information Processing Systems (NeurIPS), 2024.
+\t\t- Rank: CCF-A
+\t\t- PDF: #
+\t\t- CODE: #
+
+- Patents
+\t- Siyuan Chen, Mingyuan Zhang, Yifan Liu.
+\t\t- Title: A Cross-Modal Representation Alignment Method and System Based on Dynamic Gated Attention.
+\t\t- No.: CN202510123456.7
+\t\t- Status: Granted
+\t- Mingyuan Zhang, Siyuan Chen, Lin Zhao.
+\t\t- Title: Adaptive Clustering Method and Apparatus for Incomplete Multimodal Data.
+\t\t- No.: CN202410987654.3
+\t\t- Status: Pending
+
+- Honors & Awards
+\t- Outstanding Graduate Student, Example University | 2025
+\t- First-Class Academic Scholarship, Example University | 2023, 2024, 2025
+\t- National First Prize, Collegiate Innovation & Entrepreneurship Contest | 2021`;
+
+let currentLogo = '';
+let currentPhoto = '';
+let lastConfigText = DEFAULT_CONFIG;
+
+const ICONS = {
+  phone: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.6 4-2 1.5a12.5 12.5 0 0 0 5.9 5.9l1.5-2 4 1.6v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>',
+  mail: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7 12 13l8.4-6"/></svg>',
+  home: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5S14.4 18.2 12 20.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5Z"/></svg>',
+  github: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 9.5 10.5 12l-3 2.5M12.5 15h4"/></svg>',
+  scholar: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 8.5 12 13l9.5-4.5L12 4Z"/><path d="M6 11v4.6c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V11"/></svg>',
+  exp: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.6L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.6V3M7.5 14h9"/></svg>',
+  intern: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 12h20"/></svg>',
+  edu: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  pub: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>',
+  patent: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 21h6M10 18v3M14 18v3"/></svg>',
+  awd: '<svg class="sec-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  pdfDl: '<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>',
+  codeDl: '<svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7.5 9.5 10.5 12l-3 2.5M12.5 15h4"/></svg>'
+};
+
+function parseConfigTree(text){
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const root = [];
+  const stack = [{ level: -1, children: root }];
+  for(const raw of lines){
+    if(!raw.trim()) continue;
+    const match = raw.match(/^([\t ]*)-\s+(.*)$/);
+    if(!match) continue;
+    const level = match[1].replace(/\t/g, '  ').length;
+    const node = { text: match[2].trim(), children: [] };
+    while(stack.length > 1 && stack[stack.length - 1].level >= level) stack.pop();
+    stack[stack.length - 1].children.push(node);
+    stack.push({ level, children: node.children });
+  }
+  return root;
+}
+
+function splitKV(str){
+  const m = str.match(/^([^:：]+)[:：]\s*(.*)$/);
+  if(m) return [m[1].trim(), m[2].trim()];
+  return null;
+}
+
+function escapeHtml(str){
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderKV(str){
+  const kv = splitKV(str);
+  if(kv) return `<span class="lbl">${escapeHtml(kv[0])}: </span>${escapeHtml(kv[1])}`;
+  return escapeHtml(str);
+}
+
+function renderCV(configText){
+  lastConfigText = configText;
+  const tree = parseConfigTree(configText);
+  const rootEl = document.getElementById('cvRoot');
+  if(!rootEl) return;
+  let html = '';
+  let authorHighlight = '';
+
+  for(const sec of tree){
+    const title = sec.text;
+
+    if(title === 'Basic Info'){
+      const info = {};
+      for(const item of sec.children){
+        const kv = splitKV(item.text);
+        if(kv) info[kv[0]] = kv[1];
+      }
+      authorHighlight = info['Highlight'] || info['Name'] || '';
+      if(info['Name']) document.title = `${info['Name']} · Curriculum Vitae`;
+
+      const hasMedia = Boolean(currentLogo || currentPhoto);
+      const centerHtml = `<div class="mast-center">
+        <h1 class="name serif">${escapeHtml(info['Name'] || '')}</h1>
+        <div class="contact">
+          ${info['Phone'] ? `<span class="c">${ICONS.phone}${escapeHtml(info['Phone'])}</span>` : ''}
+          ${info['Email'] ? `<span class="c">${ICONS.mail}<a href="mailto:${escapeHtml(info['Email'])}">${escapeHtml(info['Email'])}</a></span>` : ''}
+          ${info['Homepage'] ? `<span class="c">${ICONS.home}<a href="${escapeHtml(info['Homepage'])}" target="_blank" rel="noopener">Homepage</a></span>` : ''}
+          ${info['GitHub'] ? `<span class="c">${ICONS.github}<a href="${escapeHtml(info['GitHub'])}" target="_blank" rel="noopener">GitHub</a></span>` : ''}
+          ${info['Google Scholar'] ? `<span class="c">${ICONS.scholar}<a href="${escapeHtml(info['Google Scholar'])}" target="_blank" rel="noopener">Google Scholar</a></span>` : ''}
+        </div>
+        ${info['Research Interests'] ? `<p class="research-line">${escapeHtml(info['Research Interests'])}</p>` : ''}
+      </div>`;
+
+      if(hasMedia){
+        html += `<header class="masthead has-media">
+          <div class="mast-side mast-left">${currentLogo ? `<img class="mast-logo" src="${currentLogo}" alt="School Logo">` : ''}</div>
+          ${centerHtml}
+          <div class="mast-side mast-right">${currentPhoto ? `<img class="mast-photo" src="${currentPhoto}" alt="Profile Photo">` : ''}</div>
+        </header>`;
+      } else {
+        html += `<header class="masthead">${centerHtml}</header>`;
+      }
+    }
+
+    else if(title === 'Research Experience' || title === 'Internship Experience'){
+      const secIcon = title === 'Internship Experience' ? ICONS.intern : ICONS.exp;
+      html += `<section class="sec"><div class="sec-h">${secIcon}<h2 class="serif">${escapeHtml(title)}</h2><span class="line"></span></div>`;
+      for(const item of sec.children){
+        const role = item.children[0] ? item.children[0].text : '';
+        const time = item.children[1] ? item.children[1].text : '';
+        const paras = item.children.slice(2).map(p => `<p>${renderKV(p.text)}</p>`).join('');
+        html += `<article class="exp">
+          <div class="exp-h">
+            <h3 class="exp-t">${escapeHtml(item.text)}${role ? `<span class="badge">${escapeHtml(role)}</span>` : ''}</h3>
+            <span class="exp-m">${escapeHtml(time)}</span>
+          </div>
+          <div class="exp-b">${paras}</div>
+        </article>`;
+      }
+      html += `</section>`;
+    }
+
+    else if(title === 'Education'){
+      html += `<section class="sec"><div class="sec-h">${ICONS.edu}<h2 class="serif">Education</h2><span class="line"></span></div><ul class="edu-list">`;
+      for(const item of sec.children){
+        const parts = item.text.split('|').map(s => s.trim());
+        const [deg='', sch='', time='', dept='', major='', adv='', url=''] = parts;
+        const advHtml = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(adv)}</a>` : escapeHtml(adv);
+        html += `<li class="edu-item">
+          <span class="deg">${escapeHtml(deg)}</span>
+          <span class="main-info">${escapeHtml(sch)}${dept ? `, ${escapeHtml(dept)}` : ''}</span>
+          <span class="time">${escapeHtml(time)}</span>
+          <span class="sub-info">${major ? `Major: ${escapeHtml(major)}` : ''}${adv ? ` &nbsp;·&nbsp; Advisor: ${advHtml}` : ''}</span>
+        </li>`;
+      }
+      html += `</ul></section>`;
+    }
+
+    else if(title === 'Selected Publications'){
+      html += `<section class="sec"><div class="sec-h">${ICONS.pub}<h2 class="serif">Selected Publications</h2><span class="line"></span></div><ol class="pubs">`;
+      for(const item of sec.children){
+        let authors = escapeHtml(item.text);
+        if(authorHighlight){
+          const safeName = authorHighlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          authors = authors.replace(new RegExp(`(${safeName}†?)`, 'g'), '<span class="me">$1</span>');
+        }
+        const fields = {};
+        for(const sub of item.children){
+          const kv = splitKV(sub.text);
+          if(kv) fields[kv[0]] = kv[1];
+        }
+        const badges = (fields['Rank'] || '').split('|').map(s => s.trim()).filter(Boolean)
+          .map(b => `<span class="badge">${escapeHtml(b)}</span>`).join('');
+        html += `<li>
+          <span class="p-auth">${authors}</span>
+          <span class="p-title">${escapeHtml(fields['Title'] || '')}</span>
+          <span class="p-venue">${escapeHtml(fields['Venue'] || '')}</span>
+          <div class="p-meta-row">
+            <span class="p-dl">
+              <a href="${escapeHtml(fields['PDF'] || '#')}" target="_blank" rel="noopener">${ICONS.pdfDl}PDF</a>
+              <span class="sep" aria-hidden="true"></span>
+              <a href="${escapeHtml(fields['CODE'] || '#')}" target="_blank" rel="noopener">${ICONS.codeDl}CODE</a>
+            </span>
+            <span class="p-badges">${badges}</span>
+          </div>
+        </li>`;
+      }
+      html += `</ol></section>`;
+    }
+
+    else if(title === 'Patents'){
+      html += `<section class="sec"><div class="sec-h">${ICONS.patent}<h2 class="serif">Patents</h2><span class="line"></span></div><ol class="pubs">`;
+      for(const item of sec.children){
+        let inventors = escapeHtml(item.text);
+        if(authorHighlight){
+          const safeName = authorHighlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          inventors = inventors.replace(new RegExp(`(${safeName})`, 'g'), '<span class="me">$1</span>');
+        }
+        const fields = {};
+        for(const sub of item.children){
+          const kv = splitKV(sub.text);
+          if(kv) fields[kv[0]] = kv[1];
+        }
+        const status = fields['Status'] || '';
+        html += `<li>
+          <div class="p-meta-row" style="margin-top:0;align-items:baseline;">
+            <span style="flex:1;min-width:0;">
+              <span class="p-auth">${inventors}</span>
+              <span class="p-title">${escapeHtml(fields['Title'] || '')}</span>
+              ${fields['No.'] ? ` <span class="p-venue" style="font-style:normal;">${escapeHtml(fields['No.'])}</span>` : ''}
+            </span>
+            ${status ? `<span class="p-badges" style="margin-left:10px;"><span class="badge">${escapeHtml(status)}</span></span>` : ''}
+          </div>
+        </li>`;
+      }
+      html += `</ol></section>`;
+    }
+
+    else if(title === 'Honors & Awards'){
+      let featuredSet = new Set();
+      try{
+        const saved = JSON.parse(localStorage.getItem('cv-awd-featured-en') || '[]');
+        if(Array.isArray(saved)) featuredSet = new Set(saved);
+      }catch(e){}
+
+      const starSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      html += `<section class="sec"><div class="sec-h">${ICONS.awd}<h2 class="serif">Honors &amp; Awards</h2><span class="line"></span></div><ul class="awd">`;
+      for(const item of sec.children){
+        const parts = item.text.split('|').map(s => s.trim());
+        const name = parts[0] || '';
+        const year = parts[1] || '';
+        const isFeat = featuredSet.has(name);
+        html += `<li class="${isFeat ? 'is-featured' : ''}" data-awd="${escapeHtml(name)}">
+          <span class="awd-item-left">
+            <button type="button" class="awd-toggle" title="Click to highlight/unhighlight this award" aria-label="Toggle featured award">${starSvg}</button>
+            <span class="awd-text">${escapeHtml(name)}<svg class="awd-star" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          </span>
+          <span class="y">${escapeHtml(year)}</span>
+        </li>`;
+      }
+      html += `</ul></section>`;
+    }
+  }
+  rootEl.innerHTML = html;
+
+  // Bind interactive highlight toggle for awards
+  rootEl.querySelectorAll('.awd-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const li = btn.closest('li');
+      if(!li) return;
+      li.classList.toggle('is-featured');
+      const featured = Array.from(rootEl.querySelectorAll('.awd li.is-featured'))
+        .map(el => el.getAttribute('data-awd'))
+        .filter(Boolean);
+      try{ localStorage.setItem('cv-awd-featured-en', JSON.stringify(featured)); }catch(e){}
+    });
+  });
+}
+
+(function(){
+  const bStd = document.getElementById('dStd');
+  const bCpt = document.getElementById('dCpt');
+  const pBtn = document.getElementById('printBtn');
+  const swatches = document.querySelectorAll('.swatch');
+  const themeTrigger = document.getElementById('themeTrigger');
+  const themePop = document.getElementById('themePop');
+  const loadBtn = document.getElementById('loadConfigBtn');
+  const fileInput = document.getElementById('configFile');
+  const statusHint = document.getElementById('statusHint');
+
+  const gapDecBtn = document.getElementById('gapDec');
+  const gapIncBtn = document.getElementById('gapInc');
+  const gapValEl = document.getElementById('gapVal');
+  let manualGapOffset = 0;
+
+  function updateGapUI(){
+    if(!gapValEl) return;
+    gapValEl.value = String(manualGapOffset);
+  }
+
+  function applyGapOffset(val){
+    const num = Math.max(-20, Math.min(40, Math.round(Number(val) || 0)));
+    manualGapOffset = num;
+    updateGapUI();
+    fitToOnePage();
+    try{ localStorage.setItem('cv-gap-offset-en', String(manualGapOffset)); }catch(e){}
+  }
+
+  function togglePop(open){
+    if(!themePop || !themeTrigger) return;
+    const isOpen = typeof open === 'boolean' ? open : !themePop.classList.contains('open');
+    themePop.classList.toggle('open', isOpen);
+    themeTrigger.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function setTheme(theme){
+    document.body.setAttribute('data-theme', theme);
+    swatches.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.t === theme)));
+    try{ localStorage.setItem('cv-theme-en', theme); }catch(e){}
+  }
+
+  function setMode(compact){
+    document.body.classList.toggle('compact', compact);
+    if(bStd) bStd.setAttribute('aria-pressed', String(!compact));
+    if(bCpt) bCpt.setAttribute('aria-pressed', String(compact));
+    try{ localStorage.setItem('cv-density-en', compact ? 'compact' : 'standard'); }catch(e){}
+  }
+
+  // Smart 1-Page (weight-based spacing distribution + 1px manual fine-tuning)
+  function fitToOnePage(){
+    const sheet = document.getElementById('cvRoot');
+    if(!sheet) return;
+
+    sheet.style.removeProperty('--print-zoom');
+    const secs = Array.from(sheet.querySelectorAll('.sec'));
+    const eduLists = Array.from(sheet.querySelectorAll('.edu-list'));
+    const exps = Array.from(sheet.querySelectorAll('.exp'));
+    const expPs = Array.from(sheet.querySelectorAll('.exp-b p'));
+    const pubs = Array.from(sheet.querySelectorAll('.pubs li'));
+    const awds = Array.from(sheet.querySelectorAll('.awd li'));
+
+    // Reset all dynamic spacing overrides
+    secs.forEach(s => s.style.removeProperty('margin-top'));
+    eduLists.forEach(e => e.style.removeProperty('gap'));
+    exps.forEach(e => e.style.removeProperty('margin-bottom'));
+    expPs.forEach(p => p.style.removeProperty('margin-bottom'));
+    pubs.forEach(p => p.style.removeProperty('margin-bottom'));
+    awds.forEach(a => a.style.removeProperty('margin-bottom'));
+
+    const applyUniformSpacing = (unitExtra) => {
+      const total = unitExtra + manualGapOffset;
+      if(Math.abs(total) < 0.01) return;
+
+      secs.forEach(s => {
+        const base = parseFloat(getComputedStyle(s).marginTop) || 11;
+        s.style.setProperty('margin-top', Math.max(2, base + total * 1.8).toFixed(2) + 'px', 'important');
+      });
+      eduLists.forEach(e => {
+        const base = parseFloat(getComputedStyle(e).gap) || 5;
+        e.style.setProperty('gap', Math.max(0, base + total * 0.6).toFixed(2) + 'px', 'important');
+      });
+      exps.forEach(e => {
+        const base = parseFloat(getComputedStyle(e).marginBottom) || 6;
+        e.style.setProperty('margin-bottom', Math.max(0, base + total * 0.8).toFixed(2) + 'px', 'important');
+      });
+      expPs.forEach(p => {
+        const base = parseFloat(getComputedStyle(p).marginBottom) || 2;
+        p.style.setProperty('margin-bottom', Math.max(0, base + total * 0.3).toFixed(2) + 'px', 'important');
+      });
+      pubs.forEach(p => {
+        const base = parseFloat(getComputedStyle(p).marginBottom) || 6;
+        p.style.setProperty('margin-bottom', Math.max(0, base + total * 0.7).toFixed(2) + 'px', 'important');
+      });
+      awds.forEach(a => {
+        const base = parseFloat(getComputedStyle(a).marginBottom) || 0;
+        a.style.setProperty('margin-bottom', Math.max(0, base + total * 0.5).toFixed(2) + 'px', 'important');
+      });
+    };
+
+    if(!document.body.classList.contains('compact')){
+      applyUniformSpacing(0);
+      return;
+    }
+
+    document.body.classList.add('measuring-print');
+    const prevW = sheet.style.width;
+    const prevPad = sheet.style.padding;
+    sheet.style.width = '182mm';
+    sheet.style.padding = '0';
+    void sheet.offsetHeight;
+
+    const maxH = 273 * 3.7795; // A4 297mm - 24mm vertical margins = 273mm
+    const actualH = sheet.getBoundingClientRect().height;
+    const remainPx = maxH - actualH;
+
+    let unitExtra = 0;
+    if(remainPx < 0){
+      const scale = Math.max(0.75, Math.min(1, maxH / actualH));
+      sheet.style.setProperty('--print-zoom', scale.toFixed(3));
+    } else {
+      const totalWeight = secs.length * 1.8 + eduLists.length * 1.2 + exps.length * 0.8 + expPs.length * 0.3 + pubs.length * 0.7 + awds.length * 0.5;
+      unitExtra = totalWeight > 0 ? (remainPx / totalWeight) : 0;
+    }
+
+    applyUniformSpacing(unitExtra);
+
+    sheet.style.width = prevW;
+    sheet.style.padding = prevPad;
+    document.body.classList.remove('measuring-print');
+  }
+
+  if(gapDecBtn) gapDecBtn.addEventListener('click', () => applyGapOffset(manualGapOffset - 1));
+  if(gapIncBtn) gapIncBtn.addEventListener('click', () => applyGapOffset(manualGapOffset + 1));
+  if(gapValEl){
+    gapValEl.addEventListener('input', e => {
+      if(e.target.value === '' || e.target.value === '-') return;
+      applyGapOffset(e.target.value);
+    });
+    gapValEl.addEventListener('change', e => applyGapOffset(e.target.value));
+  }
+
+  if(themeTrigger && themePop){
+    themeTrigger.addEventListener('click', e => { e.stopPropagation(); togglePop(); });
+    document.addEventListener('click', e => {
+      if(!themePop.contains(e.target) && e.target !== themeTrigger) togglePop(false);
+    });
+  }
+  swatches.forEach(s => s.addEventListener('click', () => { setTheme(s.dataset.t); togglePop(false); }));
+
+  if(bStd) bStd.addEventListener('click', () => { setMode(false); fitToOnePage(); });
+  if(bCpt) bCpt.addEventListener('click', () => { setMode(true); fitToOnePage(); });
+  if(pBtn) pBtn.addEventListener('click', () => { fitToOnePage(); window.print(); });
+  window.addEventListener('beforeprint', fitToOnePage);
+
+  if(loadBtn && fileInput){
+    loadBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        renderCV(ev.target.result);
+        fitToOnePage();
+        if(statusHint) statusHint.textContent = `Loaded local config: ${file.name} · Click the star beside any award to highlight it · Enable "Background graphics" in print settings.`;
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+  }
+
+  function bindImageUpload(btn, input, clearBtn, type){
+    if(!btn || !input || !clearBtn) return;
+    btn.addEventListener('click', e => { if(e.target !== clearBtn) input.click(); });
+    input.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        if(type === 'logo') currentLogo = ev.target.result;
+        else currentPhoto = ev.target.result;
+        btn.classList.add('loaded');
+        clearBtn.hidden = false;
+        renderCV(lastConfigText);
+        fitToOnePage();
+      };
+      reader.readAsDataURL(file);
+    });
+    clearBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      input.value = '';
+      if(type === 'logo') currentLogo = '';
+      else currentPhoto = '';
+      btn.classList.remove('loaded');
+      clearBtn.hidden = true;
+      renderCV(lastConfigText);
+      fitToOnePage();
+    });
+  }
+
+  bindImageUpload(document.getElementById('loadLogoBtn'), document.getElementById('logoFile'), document.getElementById('clearLogoBtn'), 'logo');
+  bindImageUpload(document.getElementById('loadPhotoBtn'), document.getElementById('photoFile'), document.getElementById('clearPhotoBtn'), 'photo');
+
+  try{
+    const savedGap = parseInt(localStorage.getItem('cv-gap-offset-en'), 10);
+    if(!isNaN(savedGap)) manualGapOffset = savedGap;
+    updateGapUI();
+    setTheme(localStorage.getItem('cv-theme-en') || 'blue');
+    setMode(localStorage.getItem('cv-density-en') === 'compact');
+  }catch(e){}
+
+  renderCV(DEFAULT_CONFIG);
+  fitToOnePage();
+
+  if(location.protocol.startsWith('http')){
+    fetch('./Config_en.txt').then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+      renderCV(txt);
+      fitToOnePage();
+      if(statusHint) statusHint.textContent = 'Auto-loaded Config_en.txt · Click the star beside any award to highlight it · Enable "Background graphics" in print settings.';
+    }).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
